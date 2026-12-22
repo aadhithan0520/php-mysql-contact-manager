@@ -1,6 +1,6 @@
 # PHP MySQL Contact Manager
 
-A secure contact-management web application built with **core PHP, MySQL (PDO prepared statements), HTML, CSS, Bootstrap and JavaScript**.
+A secure contact-management web application built with **core PHP, MySQL (PDO prepared statements), HTML, CSS, Bootstrap and JavaScript**. Fully runnable — clone it and follow the steps below.
 
 ## Features
 
@@ -14,55 +14,69 @@ A secure contact-management web application built with **core PHP, MySQL (PDO pr
 ## Tech Stack
 
 - PHP 8+
-- MySQL
+- MySQL (primary) — SQLite supported for a zero-setup demo
 - HTML, CSS, Bootstrap
 - JavaScript
 
-## Project Structure
+## Run it (MySQL — recommended)
 
-```text
-php-mysql-contact-manager/
-├── public/
-│   ├── index.php
-│   ├── create.php
-│   ├── edit.php
-│   └── delete.php
-├── src/
-│   └── db.php
-└── README.md
-```
-
-## Getting Started
-
-1. Create the database:
-
-```sql
-CREATE DATABASE contact_manager;
-USE contact_manager;
-
-CREATE TABLE contacts (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    email VARCHAR(150) NOT NULL UNIQUE,
-    phone VARCHAR(20) NOT NULL,
-    address VARCHAR(255) DEFAULT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-```
-
-2. Update database credentials in `src/db.php`.
-3. Run the built-in PHP server:
+Requirements: PHP 8+ with the `pdo_mysql` extension, and MySQL (or XAMPP, which includes both).
 
 ```bash
+git clone https://github.com/aadhithan0520/php-mysql-contact-manager.git
+cd php-mysql-contact-manager
+
+# 1. Create the database and table
+mysql -u root -p < database.sql
+#    (XAMPP alternative: start Apache + MySQL, open phpMyAdmin,
+#     and import database.sql)
+
+# 2. If your MySQL user/password is not root with no password,
+#    copy the config example and edit it:
+cp src/config.example.php src/config.php
+
+# 3. Start the built-in PHP server
 php -S localhost:8000 -t public
 ```
 
-4. Open `http://localhost:8000`.
+Then open **http://localhost:8000**.
+
+### XAMPP alternative
+
+Copy the project folder into `htdocs`, import `database.sql` in phpMyAdmin, then open `http://localhost/php-mysql-contact-manager/` (the root `index.php` redirects to `public/`).
+
+## Run it (SQLite demo — no database setup)
+
+```bash
+DB_DRIVER=sqlite php -S localhost:8000 -t public
+```
+
+Open **http://localhost:8000**. The `contacts` table is created automatically in `database.sqlite`.
+
+## Configuration
+
+Database settings come from environment variables (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_DRIVER`) or from `src/config.php` (see `src/config.example.php`). Defaults suit a local XAMPP setup: host `127.0.0.1`, database `contact_manager`, user `root`, no password.
+
+## Project Structure
+
+```
+php-mysql-contact-manager/
+├── database.sql            # MySQL schema + sample contacts
+├── index.php               # Redirects to public/ (XAMPP convenience)
+├── public/
+│   ├── index.php           # Contact list + search
+│   ├── create.php          # Add contact
+│   ├── edit.php            # Edit contact
+│   ├── delete.php          # Delete contact (POST + CSRF)
+│   └── _form.php           # Shared form partial
+└── src/
+    ├── db.php              # PDO connection, escaping, CSRF helpers
+    └── config.example.php  # Copy to config.php to customise
+```
 
 ## Author
 
 **Aadhithan M** — PHP Laravel Web Developer, Coimbatore
-
-- Portfolio: https://aadhithan0520.github.io
-- LinkedIn: https://www.linkedin.com/in/aadhithan0520/
-- Email: aadhithan0520@gmail.com
+Portfolio: https://aadhithan0520.github.io
+LinkedIn: https://www.linkedin.com/in/aadhithan0520/
+GitHub: https://github.com/aadhithan0520
