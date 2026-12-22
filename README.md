@@ -5,7 +5,7 @@ A secure contact-management web application built with **core PHP, MySQL (PDO pr
 ## Features
 
 - Add, view, edit and delete contacts
-- Live search by name, email or phone
+- Search by name, email or phone
 - Server-side form validation
 - PDO prepared statements (SQL-injection safe)
 - CSRF token protection on forms
@@ -17,6 +17,20 @@ A secure contact-management web application built with **core PHP, MySQL (PDO pr
 - MySQL
 - HTML, CSS, Bootstrap
 - JavaScript
+
+## Project Structure
+
+```text
+php-mysql-contact-manager/
+├── public/
+│   ├── index.php
+│   ├── create.php
+│   ├── edit.php
+│   └── delete.php
+├── src/
+│   └── db.php
+└── README.md
+```
 
 ## Getting Started
 
@@ -48,5 +62,7 @@ php -S localhost:8000 -t public
 ## Author
 
 **Aadhithan M** — PHP Laravel Web Developer, Coimbatore
-Portfolio: https://aadhithan0520.github.io
-LinkedIn: https://www.linkedin.com/in/aadhithan0520/
+
+- Portfolio: https://aadhithan0520.github.io
+- LinkedIn: https://www.linkedin.com/in/aadhithan0520/
+- Email: aadhithan0520@gmail.com
