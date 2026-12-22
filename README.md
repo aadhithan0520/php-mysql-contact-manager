@@ -2,6 +2,10 @@
 
 A secure contact-management web application built with **core PHP, MySQL (PDO prepared statements), HTML, CSS, Bootstrap and JavaScript**. Fully runnable — clone it and follow the steps below.
 
+[![PHP Lint](https://github.com/aadhithan0520/php-mysql-contact-manager/actions/workflows/php-lint.yml/badge.svg)](https://github.com/aadhithan0520/php-mysql-contact-manager/actions/workflows/php-lint.yml)
+
+![PHP MySQL Contact Manager screenshot](docs/screenshot.png)
+
 ## Features
 
 - Add, view, edit and delete contacts
@@ -80,3 +84,7 @@ php-mysql-contact-manager/
 Portfolio: https://aadhithan0520.github.io
 LinkedIn: https://www.linkedin.com/in/aadhithan0520/
 GitHub: https://github.com/aadhithan0520
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
