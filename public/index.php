@@ -7,10 +7,11 @@ $search = trim($_GET['search'] ?? '');
 if ($search !== '') {
     $stmt = db()->prepare(
         'SELECT * FROM contacts
-         WHERE name LIKE :q OR email LIKE :q OR phone LIKE :q
+         WHERE name LIKE :q_name OR email LIKE :q_email OR phone LIKE :q_phone
          ORDER BY id DESC'
     );
-    $stmt->execute(['q' => '%' . $search . '%']);
+    $like = '%' . $search . '%';
+    $stmt->execute(['q_name' => $like, 'q_email' => $like, 'q_phone' => $like]);
 } else {
     $stmt = db()->query('SELECT * FROM contacts ORDER BY id DESC');
 }
